@@ -24,3 +24,8 @@ class OperationResponse(BaseModel):
 @app.post("/add", response_model=OperationResponse)
 def add(req: OperationRequest):
     return OperationResponse(result=req.a + req.b)
+
+
+@app.post("/subtract", response_model=OperationResponse)
+def subtract(req: OperationRequest):
+    return OperationResponse(result=req.a - req.b)
